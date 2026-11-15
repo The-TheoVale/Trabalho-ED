@@ -1,0 +1,32 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include "abb.h"
+
+
+int main(){
+    char linha[100];
+    char cmd[10];
+    No* raiz = NULL;
+    
+   while (fgets(linha, sizeof linha, stdin) != NULL){
+        if (sscanf(linha, "%31s", cmd) != 1) continue;
+
+        if (strcmp(cmd, "FIM") == 0){
+            printf("FIM\n");
+            break;
+        }
+        else if (strcmp(cmd, "CRIAR") == 0)
+        {
+            int a, c;
+            char titulo[100];
+            if (sscanf(linha, "%*s %d %d %127s", &a, &c, titulo) == 3) {
+                raiz = inserir(raiz, a, c, titulo);
+            } else {
+                printf("PARÂMETROS_ERRADOS");
+            }
+        }
+   }
+
+   liberarArvore(raiz);
+}
