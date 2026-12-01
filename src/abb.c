@@ -1,16 +1,18 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include "abb.h"
 #include "atividade.h"
 
-struct No
+struct NoArvore
 {
     Atividade *atividade;
-    struct No* esq;
-    struct No* dir;
+    int altura;
+    struct NoArvore* esq;
+    struct NoArvore* dir;
 };
 
-No* criarNo (int codigo, int capacidade, char* titulo){
-    No* novo = (No*) malloc(sizeof(No));
+NoArvore* criarNo (int codigo, int capacidade, char* titulo){
+    NoArvore* novo = (NoArvore*) malloc(sizeof(NoArvore));
     if (novo == NULL){
         return NULL;
     };
@@ -20,13 +22,14 @@ No* criarNo (int codigo, int capacidade, char* titulo){
         free(novo);
         return NULL;
     }
+    novo->altura = 0;
     novo->esq = NULL;
     novo->dir = NULL;
 
     return novo;
 }
 
-No* inserir (No* raiz, int codigo, int capacidade, char* titulo){
+NoArvore* inserir (NoArvore* raiz, int codigo, int capacidade, char* titulo){
     if (raiz == NULL){
         return criarNo(codigo, capacidade, titulo);
     }
@@ -38,13 +41,37 @@ No* inserir (No* raiz, int codigo, int capacidade, char* titulo){
     {
         raiz->dir = inserir(raiz->dir, codigo, capacidade, titulo);
     }
+    else {
+         /*TODO: ERRO PADRONIZADO: ATIVIDADE_EXISTE*/
+        return raiz;
+    }
 
-    /*TODO: ERRO PADRONIZADO: ATIVIDADE_EXISTE*/
+    raiz->altura = 1 + maior(altura(raiz->esq), altura(raiz->dir));
+
+    int fb = fatorBalanceamento(raiz);
+
+    // ESQUERDA-ESQUERDA
+    if (fb > 1 && codigo < getCodigo(raiz->esq->atividade)) return rotacaoDireita(raiz);
+
+    // DIREITA-DIREITA
+    if (fb < -1 && codigo > getCodigo(raiz->dir->atividade)) return rotacaoEsquerda(raiz);
+
+    // ESQUERDA-DIREITA
+    if (fb > 1 && codigo > getCodigo(raiz->esq->atividade)){
+        raiz->esq = rotacaoEsquerda(raiz->esq);
+        return rotacaoDireita(raiz);
+    }
+
+    if (fb < -1 && codigo < getCodigo(raiz->dir->atividade)){
+        raiz->dir = rotacaoDireita(raiz->dir);
+        return rotacaoEsquerda(raiz);
+    }
+
     return raiz;
     
 }
 
-No* buscar (No* raiz, int alvo){
+NoArvore* buscar (NoArvore* raiz, int alvo){
     if (raiz == NULL){
         /*TODO: ERRO PADRONIZADO: ATIVIDADE_INEXISTENTE*/
         return NULL;
@@ -62,13 +89,13 @@ No* buscar (No* raiz, int alvo){
     }
 }
 
-int contarNos (No* raiz){
+int contarNos (NoArvore* raiz){
     if (raiz == NULL) {return 0;}
 
     return 1 + contarNos(raiz->esq) + contarNos(raiz->dir);
 }
 
-void emOrdem (No* raiz){
+void emOrdem (NoArvore* raiz){
     if (raiz != NULL){
         emOrdem(raiz->esq);
         printf("ATIVIDADE %d\n",getCodigo(raiz->atividade));
@@ -76,7 +103,65 @@ void emOrdem (No* raiz){
     }
 }
 
-void liberarArvore (No* raiz){
+void preOrdem (NoArvore* raiz){
+    if (raiz != NULL){
+        printf("ATIVIDADE %d\n",getCodigo(raiz->atividade));
+        emOrdem(raiz->esq);
+        emOrdem(raiz->dir);
+    }
+}
+
+void posOrdem (NoArvore* raiz){
+    if (raiz != NULL){
+        emOrdem(raiz->esq);
+        emOrdem(raiz->dir);
+        printf("ATIVIDADE %d\n",getCodigo(raiz->atividade));
+    }
+}
+
+
+
+// METODOS PARA BALANCEAMENTO
+
+int altura (NoArvore* n){
+    if (n == NULL) return -1;
+    return n->altura;
+}
+
+int maior (int a, int b){return (a > b) ? a : b;}
+int fatorBalanceamento(NoArvore* n){
+    if (n == NULL) return 0;
+    return altura(n->esq) - altura(n->dir);
+}
+
+NoArvore* rotacaoDireita (NoArvore* y){
+    NoArvore* x = y->esq;
+    NoArvore* T2 = x->dir;
+
+    x->dir = y;
+    y->esq = T2;
+
+    y->altura = maior(altura(y->esq), altura(y->dir)) + 1;
+    x->altura = maior(altura(x->esq), altura(x->dir)) + 1;
+
+    return x;
+}
+
+
+NoArvore* rotacaoEsquerda (NoArvore* x){
+    NoArvore* y = x->dir;
+    NoArvore* T2 = y->esq;
+
+    y->esq = x;
+    x->dir = T2;
+
+    y->altura = maior(altura(y->esq), altura(y->dir)) + 1;
+    x->altura = maior(altura(x->esq), altura(x->dir)) + 1;
+
+    return y;
+}
+
+void liberarArvore (NoArvore* raiz){
     if (raiz != NULL){
         liberarArvore(raiz->esq);
         liberarArvore(raiz->dir);
@@ -84,5 +169,3 @@ void liberarArvore (No* raiz){
         free(raiz);
     }
 }
-
-

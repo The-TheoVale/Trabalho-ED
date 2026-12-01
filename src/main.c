@@ -7,7 +7,7 @@
 int main(){
     char linha[100];
     char cmd[10];
-    No* raiz = NULL;
+    NoArvore* raiz = NULL;
     
    while (fgets(linha, sizeof linha, stdin) != NULL){
         if (sscanf(linha, "%31s", cmd) != 1) continue;
@@ -27,6 +27,13 @@ int main(){
             }
         }
    }
+
+   printf("EM ORDEM\n");
+   emOrdem(raiz);
+   printf("PRE ORDEM\n");
+   preOrdem(raiz);
+   printf("POS ORDEM\n");
+   posOrdem(raiz);
 
    liberarArvore(raiz);
 }

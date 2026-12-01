@@ -1,13 +1,19 @@
 #ifndef ABB_H
 #define ABB_H
 
-typedef struct No No;
+typedef struct NoArvore NoArvore;
 
-No* criarNo (int codigo, int capacidade, char* titulo);
-No* inserir (No* raiz, int codigo, int capacidade, char* titulo);
-No* buscar(No* raiz, int alvo);
-int contarNos(No* raiz);
-void emOrdem (No* raiz);
-
-void liberarArvore(No* raiz);
+NoArvore* criarNoArvore (int codigo, int capacidade, char* titulo);
+NoArvore* inserir (NoArvore* raiz, int codigo, int capacidade, char* titulo);
+NoArvore* buscar(NoArvore* raiz, int alvo);
+int contarNoArvores(NoArvore* raiz);
+void emOrdem (NoArvore* raiz);
+void preOrdem(NoArvore* raiz);
+void posOrdem(NoArvore* raiz);
+int maior(int a, int b);
+int altura (NoArvore* n);
+int fatorBalanceamento(NoArvore* n);
+NoArvore* rotacaoDireita(NoArvore* y);
+NoArvore* rotacaoEsquerda (NoArvore* x);
+void liberarArvore(NoArvore* raiz);
 #endif
