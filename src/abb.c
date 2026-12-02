@@ -161,11 +161,14 @@ NoArvore* rotacaoEsquerda (NoArvore* x){
     return y;
 }
 
+Atividade* getAtividade(NoArvore* n){
+    return n->atividade;
+}
 void liberarArvore (NoArvore* raiz){
     if (raiz != NULL){
         liberarArvore(raiz->esq);
         liberarArvore(raiz->dir);
-        free(raiz->atividade);
+        if (!liberarAtividade(raiz->atividade)) return;
         free(raiz);
     }
 }

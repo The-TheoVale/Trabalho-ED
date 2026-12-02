@@ -1,6 +1,6 @@
 #ifndef ABB_H
 #define ABB_H
-
+#include "atividade.h"
 typedef struct NoArvore NoArvore;
 
 NoArvore* criarNoArvore (int codigo, int capacidade, char* titulo);
@@ -15,5 +15,6 @@ int altura (NoArvore* n);
 int fatorBalanceamento(NoArvore* n);
 NoArvore* rotacaoDireita(NoArvore* y);
 NoArvore* rotacaoEsquerda (NoArvore* x);
+Atividade* getAtividade(NoArvore* n);
 void liberarArvore(NoArvore* raiz);
 #endif

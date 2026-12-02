@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "abb.h"
+#include "atividade.h"
 
 
 int main(){
@@ -24,6 +25,20 @@ int main(){
                 raiz = inserir(raiz, a, c, titulo);
             } else {
                 printf("PARÂMETROS_ERRADOS");
+            }
+        }
+        else if (strcmp(cmd, "INSCREVER") == 0)
+        {
+            int a, m;
+            char nome[100];
+            if (sscanf(linha, "%*s %d %d %127s", &a, &m, nome) == 3){
+                NoArvore* noAlvo = buscar(raiz, a);
+                if (noAlvo == NULL){
+                    printf("Atividade não encontrada\n"); // TODO: ERRO PERSONALIZADO?
+                    continue;
+                }
+                Atividade* atividadeAlvo = getAtividade(noAlvo);
+                inscrever(atividadeAlvo, m, nome);
             }
         }
    }
