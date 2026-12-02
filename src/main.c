@@ -2,7 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "abb.h"
-#include "atividade.h"
+
+
 
 
 int main(){
@@ -17,16 +18,28 @@ int main(){
             printf("FIM\n");
             break;
         }
+
         else if (strcmp(cmd, "CRIAR") == 0)
         {
             int a, c;
             char titulo[100];
-            if (sscanf(linha, "%*s %d %d %127s", &a, &c, titulo) == 3) {
-                raiz = inserir(raiz, a, c, titulo);
+            if (sscanf(linha, "%*s %d %d %127s", &a, &c, titulo) != 3) {
+                printf("ERRO PARAMETROS\n");
+                continue;
+            } 
+            if (buscar(raiz, a) != NULL){
+                printf("ERRO ATIVIDADE_EXISTE\n");
+                continue;
+            }
+
+            raiz = inserir(raiz, a, c, titulo);
+            if (raiz == NULL){
+                printf("ERRO DESCONHECIDO EM FUNCAO CRIAR\n");
             } else {
-                printf("PARÂMETROS_ERRADOS");
+                printf("OK CRIAR %d\n", a);
             }
         }
+
         else if (strcmp(cmd, "INSCREVER") == 0)
         {
             int a, m;
@@ -34,21 +47,27 @@ int main(){
             if (sscanf(linha, "%*s %d %d %127s", &a, &m, nome) == 3){
                 NoArvore* noAlvo = buscar(raiz, a);
                 if (noAlvo == NULL){
-                    printf("Atividade não encontrada\n"); // TODO: ERRO PERSONALIZADO?
+                    printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
                     continue;
                 }
                 Atividade* atividadeAlvo = getAtividade(noAlvo);
-                inscrever(atividadeAlvo, m, nome);
+                if (atividadeAlvo == NULL){
+                    printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                }
+                if (buscarNaAtividade(atividadeAlvo, m) != NULL){
+                    printf("ERRO ALUNO_DUPLICADO\n");
+                    continue;
+                }
+                if (!inscrever(atividadeAlvo, m, nome)){
+                    printf("ERRO DESCONHECIDO NA INSCRICAO\n");
+                } else {
+                    printf ("OK INSCRITO %d %d\n", a, m);
+                }
             }
         }
    }
 
-   printf("EM ORDEM\n");
-   emOrdem(raiz);
-   printf("PRE ORDEM\n");
-   preOrdem(raiz);
-   printf("POS ORDEM\n");
-   posOrdem(raiz);
+   
 
    liberarArvore(raiz);
 }

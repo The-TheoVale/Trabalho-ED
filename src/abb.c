@@ -89,6 +89,8 @@ NoArvore* buscar (NoArvore* raiz, int alvo){
     }
 }
 
+// MÉTODOS ÚTEOS
+
 int contarNos (NoArvore* raiz){
     if (raiz == NULL) {return 0;}
 
@@ -119,16 +121,16 @@ void posOrdem (NoArvore* raiz){
     }
 }
 
-
-
-// METODOS PARA BALANCEAMENTO
-
 int altura (NoArvore* n){
     if (n == NULL) return -1;
     return n->altura;
 }
 
 int maior (int a, int b){return (a > b) ? a : b;}
+
+// METODOS PARA BALANCEAMENTO
+
+
 int fatorBalanceamento(NoArvore* n){
     if (n == NULL) return 0;
     return altura(n->esq) - altura(n->dir);
@@ -161,9 +163,13 @@ NoArvore* rotacaoEsquerda (NoArvore* x){
     return y;
 }
 
+// GETTERS E SETTERS
+
 Atividade* getAtividade(NoArvore* n){
     return n->atividade;
 }
+
+// LIBERAR 
 void liberarArvore (NoArvore* raiz){
     if (raiz != NULL){
         liberarArvore(raiz->esq);

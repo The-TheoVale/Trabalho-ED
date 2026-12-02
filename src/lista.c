@@ -1,7 +1,6 @@
 #include <stdlib.h>
 #include "lista.h"
 #include <string.h>
-#include <stdio.h>
 
 struct NoLista
 {
@@ -32,7 +31,6 @@ int inserirNaLista (Lista* l, int matricula, char* nome){
     NoLista* novo = (NoLista*) malloc(sizeof(NoLista));
 
     if (!novo){
-        printf("Erro: memória insuficiente\n");
         return 0;
     }
 
@@ -66,10 +64,9 @@ NoLista* buscarNaLista (Lista* l, int matricula){
 }
 
 int removerNaLista(Lista* l, int matricula){
-    NoLista* alvo = buscar(l, matricula);
+    NoLista* alvo = buscarNaLista(l, matricula);
     NoLista* aux = l->inicio;
     if (alvo == NULL){
-        printf("Aluno não encontrado\n"); // TODO: ERRO PERSONALIZADO?
         return 0;
     }
     if (l->inicio == alvo){
@@ -86,7 +83,6 @@ int removerNaLista(Lista* l, int matricula){
     }
 
     if (aux == NULL){
-        printf("Erro interno, ver src/lista.c - remover\n");
         return 0;
     }
 

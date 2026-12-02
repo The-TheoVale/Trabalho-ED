@@ -1,5 +1,4 @@
 TODO:
-- Refatorar código para que prints fiquem apenas na main (IDEIA)
 - Refatorar código para melhor organização de includes
 - TAD Historico
 - TAD Fila de espera

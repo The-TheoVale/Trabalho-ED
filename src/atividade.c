@@ -1,5 +1,4 @@
 #include <stdlib.h>
-#include <stdio.h>
 #include "atividade.h"
 #include <string.h>
 #include "lista.h"
@@ -30,12 +29,10 @@ Atividade* criarAtividade(int codigo, int capacidade, char* titulo){
     novaAtividade->titulo[99] = '/0';
     novaAtividade->listaInscritos = instanciarLista();
     if (novaAtividade->listaInscritos == NULL){
-        printf("Falta de memória ao instaciar lista de inscritos\n");
         return NULL;
     } else {
         inicializarLista(novaAtividade->listaInscritos);
     }
-    printf("OK CRIAR %d\n", codigo);
     return novaAtividade;
 }
 
@@ -45,12 +42,18 @@ int inscrever(Atividade* atividade, int matricula, char* nome){
     }
 
     if (inserirNaLista(atividade->listaInscritos, matricula, nome)){
-        printf ("OK INSCRITO %d %d\n", atividade->codigo, matricula);
         return 1;
     }
 
-    printf("Erro na inscrição");
     return 0;
+}
+
+NoLista* buscarNaAtividade(Atividade* atividade, int matricula){
+    NoLista* aux = buscarNaLista(atividade->listaInscritos, matricula);
+    if (aux != NULL) return aux;
+
+    // TODO: BUSCAR NA LISTA DE ESPERA
+    return NULL;
 }
 int getCodigo (const Atividade* atividade){
     if (atividade == NULL){return 0;}
