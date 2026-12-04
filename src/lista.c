@@ -1,18 +1,10 @@
 #include <stdlib.h>
 #include "lista.h"
-#include <string.h>
-
-struct NoLista
-{
-    int matricula;
-    char nome[100];
-    struct NoLista *prox;
-};
 
 struct Lista
 {
-    NoLista* inicio;
-    NoLista* fim;
+    Estudante* inicio;
+    Estudante* fim;
 };
 Lista* instanciarLista(){
     Lista* l = malloc(sizeof(Lista));
@@ -28,58 +20,54 @@ int listaVazia (Lista* l){
 }
 
 int inserirNaLista (Lista* l, int matricula, char* nome){
-    NoLista* novo = (NoLista*) malloc(sizeof(NoLista));
+    Estudante* novo = criarEstudante(matricula, nome);
 
     if (!novo){
         return 0;
     }
 
-    novo->matricula = matricula;
-    strncpy (novo->nome, nome, 99);
-    novo->nome[99] = '/0';
-
     if (listaVazia(l)){
         l->inicio = novo;
         l->fim = novo;
     } else {
-        l->fim->prox = novo;
+        setProx(l->fim, novo);
         l->fim = novo;
     }
 
     return 1;
 }
 
-NoLista* buscarNaLista (Lista* l, int matricula){
+Estudante* buscarNaLista (Lista* l, int matricula){
     if (listaVazia(l)) return NULL;
     
-    NoLista* aux = l->inicio;
+    Estudante* aux = l->inicio;
 
     while (aux != NULL)
     {
-        if (aux->matricula == matricula) return aux;
+        if (getMatricula(aux) == matricula) return aux;
 
-        aux = aux->prox;
+        aux = getProx(aux);
     }
     return NULL;
 }
 
 int removerNaLista(Lista* l, int matricula){
-    NoLista* alvo = buscarNaLista(l, matricula);
-    NoLista* aux = l->inicio;
+    Estudante* alvo = buscarNaLista(l, matricula);
+    Estudante* aux = l->inicio;
     if (alvo == NULL){
         return 0;
     }
     if (l->inicio == alvo){
-        l->inicio = alvo->prox;
+        l->inicio = getProx(alvo);
         free(alvo);
         return 1;
     }
 
     
     
-    while (aux != NULL && aux->prox != alvo)
+    while (aux != NULL && getProx(aux) != alvo)
     {
-        aux = aux->prox;
+        aux = getProx(aux);
     }
 
     if (aux == NULL){
@@ -87,7 +75,7 @@ int removerNaLista(Lista* l, int matricula){
     }
 
     if (l->fim == alvo) l->fim = aux;
-    aux->prox = alvo->prox;
+    setProx(aux, getProx(alvo));
     free(alvo);
     return 1;
     
@@ -98,7 +86,7 @@ int liberarLista(Lista* l){
 
     while (!listaVazia(l))
     {
-        NoLista* next = l->inicio->prox;
+        Estudante* next = getProx(l->inicio);
         free(l->inicio);
         l->inicio = next;
     }
