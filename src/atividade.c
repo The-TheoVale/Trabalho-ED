@@ -61,15 +61,12 @@ int inscrever(Atividade* atividade, int matricula, char* nome, int* status){
     return 0;
 }
 
+// CANCELAMENTO E PROMOCAO
 int cancelarInscricao(Atividade* atividade, int matricula, int* promovido){
     if (removerNaLista(atividade->listaInscritos, matricula)) {
             atividade->qtdInscritos--;
         if (atividade->qtdEspera > 0){
-            char nomePromovido[100];
-            desenfileirar(atividade->filaEspera, promovido, nomePromovido);
-            inserirNaLista(atividade->listaInscritos, *promovido, nomePromovido);
-            atividade->qtdInscritos++;
-            atividade->qtdEspera--;
+            *promovido = promover(atividade);
         }
         return 1;
     } else if (removerNoMeioDaFila(atividade->filaEspera, matricula)) {
@@ -80,6 +77,18 @@ int cancelarInscricao(Atividade* atividade, int matricula, int* promovido){
     return 0;
 }
 
+int promover(Atividade* atividade){
+    if (atividade->qtdEspera < 1 || atividade->qtdInscritos >= atividade->capacidade) return -1;
+
+    char nomePromovido[100];
+    int promovido;
+    desenfileirar(atividade->filaEspera, &promovido, nomePromovido);
+    inserirNaLista(atividade->listaInscritos, promovido, nomePromovido);
+    atividade->qtdInscritos++;
+    atividade->qtdEspera--;
+    return promovido;
+}
+
 Estudante* buscarNaAtividade(Atividade* atividade, int matricula){
     Estudante* aux = buscarNaLista(atividade->listaInscritos, matricula);
     if (aux != NULL) return aux;
@@ -87,11 +96,29 @@ Estudante* buscarNaAtividade(Atividade* atividade, int matricula){
     aux = buscarNaFila(atividade->filaEspera, matricula);
     return aux;
 }
-int getCodigo (const Atividade* atividade){
-    if (atividade == NULL){return 0;}
-    return atividade->codigo;
+
+int aumentarCapacidade (Atividade* atividade, int incremento){
+    if (atividade == NULL) return 0;
+
+    atividade->capacidade += incremento;
+    return 1;
 }
 
+int promocoesDisponiveis (const Atividade* atividade){
+    int vagasDisponiveis = atividade->capacidade - atividade->qtdInscritos;
+    if (vagasDisponiveis < 0 || atividade->qtdEspera < 0) return -1;
+
+    return vagasDisponiveis < atividade->qtdEspera ? vagasDisponiveis : atividade->qtdEspera;
+}
+
+// GETTERS E SETTERS
+int getCodigo (const Atividade* atividade){return atividade->codigo;}
+char* getTitulo(const Atividade* atividade){return atividade->titulo;}
+int getCapacidade (const Atividade* atividade){return atividade->capacidade;}
+int getQtdInscritos(const Atividade* atividade){return atividade->qtdInscritos;}
+int getQtdEspera(const Atividade* atividade){return atividade->qtdEspera;}
+
+// DESTRUIR
 int liberarAtividade (Atividade* atividade){
     if (atividade == NULL) return 0;
 

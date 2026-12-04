@@ -44,29 +44,32 @@ int main(){
         {
             int a, m, status;
             char nome[100];
-            if (sscanf(linha, "%*s %d %d %127s", &a, &m, nome) == 3){
-                NoArvore* noAlvo = buscar(raiz, a);
-                if (noAlvo == NULL){
-                    printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
-                    continue;
-                }
-                Atividade* atividadeAlvo = getAtividade(noAlvo);
-                if (atividadeAlvo == NULL){
-                    printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
-                }
-                if (buscarNaAtividade(atividadeAlvo, m) != NULL){
-                    printf("ERRO ALUNO_DUPLICADO\n");
-                    continue;
-                }
-                
-                int result = inscrever(atividadeAlvo, m, nome, &status);
-                if (!result){
-                    printf("ERRO DESCONHECIDO NA INSCRICAO\n");
-                } else if (status == 0){
-                    printf ("OK INSCRITO %d %d\n", a, m);
-                } else if (status == 1){
-                    printf ("OK ESPERA %d %d %d\n", a, m, result);
-                }
+            if (sscanf(linha, "%*s %d %d %127s", &a, &m, nome) != 3){
+                printf("ERRO PARAMETROS\n");
+                continue;
+            }
+            NoArvore* noAlvo = buscar(raiz, a);
+            if (noAlvo == NULL){
+                printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
+                continue;
+            }
+            Atividade* atividadeAlvo = getAtividade(noAlvo);
+            if (atividadeAlvo == NULL){
+                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                continue;
+            }
+            if (buscarNaAtividade(atividadeAlvo, m) != NULL){
+                printf("ERRO ALUNO_DUPLICADO\n");
+                continue;
+            }
+            
+            int result = inscrever(atividadeAlvo, m, nome, &status);
+            if (!result){
+                printf("ERRO DESCONHECIDO NA INSCRICAO\n");
+            } else if (status == 0){
+                printf ("OK INSCRITO %d %d\n", a, m);
+            } else if (status == 1){
+                printf ("OK ESPERA %d %d %d\n", a, m, result);
             }
         }
 
@@ -75,31 +78,84 @@ int main(){
             int a, m;
             int promovido = -1;
 
-            if (sscanf(linha, "%*s %d %d", &a, &m) == 2)
+            if (sscanf(linha, "%*s %d %d", &a, &m) != 2)
             {
-                NoArvore* noAlvo = buscar(raiz, a);
-                if (noAlvo == NULL){
-                    printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
-                    continue;
+                printf("ERRO PARAMETROS\n");
+                continue;
+            }
+            NoArvore* noAlvo = buscar(raiz, a);
+            if (noAlvo == NULL){
+                printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
+                continue;
+            }
+            Atividade* atividadeAlvo = getAtividade(noAlvo);
+            if (atividadeAlvo == NULL){
+                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                continue;
+            }
+            int result = cancelarInscricao(atividadeAlvo, m, &promovido);
+            if (result == 0){
+                printf("ERRO ALUNO_NAO_ENCONTRADO\n");
+            } else if (result == 1){
+                printf("OK CANCELADO_INSCRITO %d %d\n", a, m);
+                if (promovido != -1){
+                    printf("PROMOVIDO %d %d\n", a, promovido);
                 }
-                Atividade* atividadeAlvo = getAtividade(noAlvo);
-                if (atividadeAlvo == NULL){
-                    printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
-                }
-                int result = cancelarInscricao(atividadeAlvo, m, &promovido);
-                if (result == 0){
-                    printf("ERRO DESCONHECIDO NO CANCELAMENTO\n");
-                } else if (result == 1){
-                    printf("OK CANCELADO_INSCRITO %d %d\n", a, m);
-                    if (promovido != -1){
-                        printf("PROMOVIDO %d %d\n", a, promovido);
-                    }
-                } else {
-                    printf ("OK CANCELADO_ESPERA %d %d", a, m);
+            } else {
+                printf ("OK CANCELADO_ESPERA %d %d", a, m);
+            }
+        }
+
+        else if (strcmp(cmd, "AUMENTAR") == 0)
+        {
+            int a, d;
+            if (sscanf(linha, "%*s %d %d", &a, &d) != 2)
+            {
+                printf("ERRO PARAMETROS\n");
+                continue;
+            }
+            NoArvore* noAlvo = buscar(raiz, a);
+            if (noAlvo == NULL){
+                printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
+                continue;
+            }
+            Atividade* atividadeAlvo = getAtividade(noAlvo);
+            if (atividadeAlvo == NULL){
+                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                continue;
+            }
+
+            if (aumentarCapacidade(atividadeAlvo, d)){
+                int k = promocoesDisponiveis(atividadeAlvo);
+                printf("OK AUMENTAR %d %d %d\n", a, getCapacidade(atividadeAlvo), k);
+
+                for (int i = 0; i < k; i++){
+                    printf("PROMOVIDO %d %d\n", a, promover(atividadeAlvo));
                 }
             }
-            
         }
+
+        else if (strcmp(cmd, "BUSCAR") == 0)
+        {
+            int a;
+            if (sscanf(linha, "%*s %d", &a) != 1)
+            {
+                printf("ERRO PARAMETROS\n");
+                continue;
+            }
+            NoArvore* noAlvo = buscar(raiz, a);
+            if (noAlvo == NULL){
+                printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
+                continue;
+            }
+            Atividade* atividadeAlvo = getAtividade(noAlvo);
+            if (atividadeAlvo == NULL){
+                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                continue;
+            }
+            printf("ATIVIDADE %d %s %d %d %d\n", getCodigo(atividadeAlvo), getTitulo(atividadeAlvo), getCapacidade(atividadeAlvo), getQtdInscritos(atividadeAlvo), getQtdEspera(atividadeAlvo));
+        }
+        
    }
 
    
