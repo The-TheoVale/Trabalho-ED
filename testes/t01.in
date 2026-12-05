@@ -1,2 +1,12 @@
+ARVORE
+CRIAR 20 30 Palestra_IA
 CRIAR 10 2 Oficina_Python
-CRIAR 1 Oficina_Teste
+CRIAR 30 25 Minicurso_Git
+CRIAR 5 15 Oficina_Linux
+CRIAR 15 20 Palestra_Redes
+CRIAR 10 5 Oficina_Repetida
+BUSCAR 15
+BUSCAR 40
+LISTAR
+ARVORE
+FIM
