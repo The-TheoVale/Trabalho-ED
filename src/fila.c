@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 #include "fila.h"
 
@@ -109,6 +110,17 @@ int front (Fila* f, int* matriculaFront, char* nomeFront){
     return 1;
 }
 
+void percorrerFila(Fila* f, int qtd){
+    Estudante* aux = f->inicio;
+    printf(" %d", qtd);
+    while (aux != NULL)
+    {
+        printf(" %d", getMatricula(aux));
+        aux = getProx(aux);
+    }
+    printf("\n");
+    
+}
 
 int liberarFila(Fila* f){
     if (f == NULL) return 0;

@@ -11,7 +11,7 @@ struct NoArvore
     struct NoArvore* dir;
 };
 
-NoArvore* criarNo (int codigo, int capacidade, char* titulo){
+NoArvore* criarNoArvore (int codigo, int capacidade, char* titulo){
     NoArvore* novo = (NoArvore*) malloc(sizeof(NoArvore));
     if (novo == NULL){
         return NULL;
@@ -31,7 +31,7 @@ NoArvore* criarNo (int codigo, int capacidade, char* titulo){
 
 NoArvore* inserir (NoArvore* raiz, int codigo, int capacidade, char* titulo){
     if (raiz == NULL){
-        return criarNo(codigo, capacidade, titulo);
+        return criarNoArvore(codigo, capacidade, titulo);
     }
 
     if (codigo < getCodigo(raiz->atividade)){
@@ -82,8 +82,8 @@ NoArvore* buscar (NoArvore* raiz, int alvo){
 
     if (alvo < getCodigo(raiz->atividade)){
         return buscar(raiz->esq, alvo);
-    }
-    if (alvo > getCodigo(raiz->atividade))
+    } 
+    else
     {
         return buscar(raiz->dir, alvo);
     }
@@ -100,26 +100,12 @@ int contarNos (NoArvore* raiz){
 void emOrdem (NoArvore* raiz){
     if (raiz != NULL){
         emOrdem(raiz->esq);
-        printf("ATIVIDADE %d\n",getCodigo(raiz->atividade));
+        printf("ATIVIDADE %d %s %d %d %d\n", getCodigo(raiz->atividade), getTitulo(raiz->atividade), getCapacidade(raiz->atividade), getQtdInscritos(raiz->atividade), getQtdEspera(raiz->atividade));
         emOrdem(raiz->dir);
     }
 }
 
-void preOrdem (NoArvore* raiz){
-    if (raiz != NULL){
-        printf("ATIVIDADE %d\n",getCodigo(raiz->atividade));
-        emOrdem(raiz->esq);
-        emOrdem(raiz->dir);
-    }
-}
-
-void posOrdem (NoArvore* raiz){
-    if (raiz != NULL){
-        emOrdem(raiz->esq);
-        emOrdem(raiz->dir);
-        printf("ATIVIDADE %d\n",getCodigo(raiz->atividade));
-    }
-}
+    
 
 int altura (NoArvore* n){
     if (n == NULL) return -1;
@@ -136,9 +122,9 @@ int fatorBalanceamento(NoArvore* n){
     return altura(n->esq) - altura(n->dir);
 }
 
-NoArvore* rotacaoDireita (NoArvore* y){
-    NoArvore* x = y->esq;
-    NoArvore* T2 = x->dir;
+NoArvore* rotacaoDireita(NoArvore *y) {
+    NoArvore *x = y->esq;
+    NoArvore *T2 = x->dir;
 
     x->dir = y;
     y->esq = T2;
@@ -150,18 +136,21 @@ NoArvore* rotacaoDireita (NoArvore* y){
 }
 
 
-NoArvore* rotacaoEsquerda (NoArvore* x){
-    NoArvore* y = x->dir;
-    NoArvore* T2 = y->esq;
+
+NoArvore* rotacaoEsquerda(NoArvore *x) {
+    NoArvore *y = x->dir;
+    NoArvore *T2 = y->esq;
 
     y->esq = x;
     x->dir = T2;
 
-    y->altura = maior(altura(y->esq), altura(y->dir)) + 1;
     x->altura = maior(altura(x->esq), altura(x->dir)) + 1;
+    y->altura = maior(altura(y->esq), altura(y->dir)) + 1;
 
     return y;
 }
+
+
 
 // GETTERS E SETTERS
 
@@ -174,7 +163,7 @@ void liberarArvore (NoArvore* raiz){
     if (raiz != NULL){
         liberarArvore(raiz->esq);
         liberarArvore(raiz->dir);
-        if (!liberarAtividade(raiz->atividade)) return;
+        liberarAtividade(raiz->atividade);
         free(raiz);
     }
 }

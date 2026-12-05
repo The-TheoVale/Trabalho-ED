@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include "lista.h"
 
 struct Lista
@@ -78,6 +79,19 @@ int removerNaLista(Lista* l, int matricula){
     setProx(aux, getProx(alvo));
     free(alvo);
     return 1;
+}
+
+void percorrerLista(Lista* l, int qtd){
+    
+    Estudante* aux = l->inicio;
+    
+    printf(" %d", qtd);
+    while (aux != NULL)
+    {
+        printf(" %d", getMatricula(aux));
+        aux = getProx(aux);
+    }
+    printf("\n");
     
 }
 

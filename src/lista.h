@@ -10,5 +10,6 @@ int listaVazia (Lista* l);
 int inserirNaLista (Lista* l, int matricula, char* nome);
 Estudante* buscarNaLista(Lista* l, int matricula);
 int removerNaLista(Lista* l, int matricula);
+void percorrerLista(Lista* l, int qtd);
 int liberarLista(Lista* l);
 #endif

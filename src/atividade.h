@@ -1,6 +1,7 @@
 #ifndef ATIVIDADE_H
 #define ATIVIDADE_H
-#include "estudante.h"
+#include "lista.h"
+#include "fila.h"
 
 typedef struct Atividade Atividade;
 
@@ -14,10 +15,12 @@ int aumentarCapacidade(Atividade* atividade, int incremento);
 int promocoesDisponiveis (const Atividade* atividade);
 
 int getCodigo(const Atividade* atividade);
-char* getTitulo(const Atividade* atividade);
+const char* getTitulo(const Atividade* atividade);
 int getCapacidade (const Atividade* atividade);
 int getQtdInscritos(const Atividade* atividade);
 int getQtdEspera(const Atividade* atividade);
+Lista* getLista(const Atividade* atividade);
+Fila* getFila(const Atividade* atividade);
 
 int liberarAtividade (Atividade* atividade);
 #endif

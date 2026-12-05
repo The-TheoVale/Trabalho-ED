@@ -12,7 +12,7 @@ int main(){
     NoArvore* raiz = NULL;
     
    while (fgets(linha, sizeof linha, stdin) != NULL){
-        if (sscanf(linha, "%31s", cmd) != 1) continue;
+        if (sscanf(linha, "%9s", cmd) != 1) continue;
 
         if (strcmp(cmd, "FIM") == 0){
             printf("FIM\n");
@@ -23,7 +23,7 @@ int main(){
         {
             int a, c;
             char titulo[100];
-            if (sscanf(linha, "%*s %d %d %127s", &a, &c, titulo) != 3) {
+            if (sscanf(linha, "%*s %d %d %99s", &a, &c, titulo) != 3) {
                 printf("ERRO PARAMETROS\n");
                 continue;
             } 
@@ -44,7 +44,7 @@ int main(){
         {
             int a, m, status;
             char nome[100];
-            if (sscanf(linha, "%*s %d %d %127s", &a, &m, nome) != 3){
+            if (sscanf(linha, "%*s %d %d %99s", &a, &m, nome) != 3){
                 printf("ERRO PARAMETROS\n");
                 continue;
             }
@@ -102,7 +102,7 @@ int main(){
                     printf("PROMOVIDO %d %d\n", a, promovido);
                 }
             } else {
-                printf ("OK CANCELADO_ESPERA %d %d", a, m);
+                printf ("OK CANCELADO_ESPERA %d %d\n", a, m);
             }
         }
 
@@ -154,6 +154,63 @@ int main(){
                 continue;
             }
             printf("ATIVIDADE %d %s %d %d %d\n", getCodigo(atividadeAlvo), getTitulo(atividadeAlvo), getCapacidade(atividadeAlvo), getQtdInscritos(atividadeAlvo), getQtdEspera(atividadeAlvo));
+        }
+        
+        else if (strcmp(cmd, "INSCRITOS") == 0)
+        {
+            int a;
+            if (sscanf(linha, "%*s %d", &a) != 1)
+            {
+                printf("ERRO PARAMETROS\n");
+                continue;
+            }
+            NoArvore* noAlvo = buscar(raiz, a);
+            if (noAlvo == NULL){
+                printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
+                continue;
+            }
+            Atividade* atividadeAlvo = getAtividade(noAlvo);
+            if (atividadeAlvo == NULL){
+                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                continue;
+            }
+
+            Lista* l = getLista(atividadeAlvo);
+            printf("INSCRITOS %d", a);
+            percorrerLista(l, getQtdInscritos(atividadeAlvo));
+        }
+        
+        else if (strcmp(cmd, "ESPERA") == 0)
+        {
+            int a;
+            if (sscanf(linha, "%*s %d", &a) != 1)
+            {
+                printf("ERRO PARAMETROS\n");
+                continue;
+            }
+            NoArvore* noAlvo = buscar(raiz, a);
+            if (noAlvo == NULL){
+                printf("ERRO ATIVIDADE_INEXISTENTE\n"); 
+                continue;
+            }
+            Atividade* atividadeAlvo = getAtividade(noAlvo);
+            if (atividadeAlvo == NULL){
+                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                continue;
+            }
+
+            Fila* f = getFila(atividadeAlvo);
+            printf("ESPERA %d", a);
+            percorrerFila(f, getQtdEspera(atividadeAlvo));
+        }
+
+        else if (strcmp(cmd, "LISTAR") == 0){
+            printf("LISTAR %d\n", contarNos(raiz));
+            emOrdem(raiz);
+        }
+
+        else if (strcmp(cmd, "ARVORE") == 0){
+            printf("ARVORE %d %d\n", contarNos(raiz), altura(raiz));
         }
         
    }

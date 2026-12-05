@@ -10,6 +10,7 @@ int filaVazia(Fila* f);
 int enfileirar(Fila* f, int matricula, char* nome);
 int desenfileirar(Fila* f, int* matriculaRemovida, char* nomeRemovido);
 int front (Fila* f, int* matriculaRemovida, char* nomeRemovido);
+void percorrerFila(Fila* f, int qtd);
 Estudante* buscarNaFila(Fila* f, int matricula);
 int removerNoMeioDaFila(Fila* f, int matricula);
 int liberarFila(Fila* f);

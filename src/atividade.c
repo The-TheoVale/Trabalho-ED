@@ -28,12 +28,15 @@ Atividade* criarAtividade(int codigo, int capacidade, char* titulo){
     novaAtividade->titulo[99] = '\0';
     novaAtividade->listaInscritos = instanciarLista();
     if (novaAtividade->listaInscritos == NULL){
+        free(novaAtividade);
         return NULL;
     } else {
         inicializarLista(novaAtividade->listaInscritos);
     }
     novaAtividade->filaEspera = instanciarFila();
     if (novaAtividade->filaEspera == NULL){
+        liberarLista(novaAtividade->listaInscritos);
+        free(novaAtividade);
         return NULL;
     } else {
         inicializarFila(novaAtividade->filaEspera);
@@ -45,7 +48,10 @@ Atividade* criarAtividade(int codigo, int capacidade, char* titulo){
 
 int inscrever(Atividade* atividade, int matricula, char* nome, int* status){
     if (atividade->qtdInscritos >= atividade->capacidade){
-        enfileirar(atividade->filaEspera, matricula, nome);
+        if (!enfileirar(atividade->filaEspera, matricula, nome)){
+            *status = -1;
+            return 0;
+        }
         atividade->qtdEspera++;
         *status = 1;
         return atividade->qtdEspera;
@@ -113,10 +119,12 @@ int promocoesDisponiveis (const Atividade* atividade){
 
 // GETTERS E SETTERS
 int getCodigo (const Atividade* atividade){return atividade->codigo;}
-char* getTitulo(const Atividade* atividade){return atividade->titulo;}
+const char* getTitulo(const Atividade* atividade){return atividade->titulo;}
 int getCapacidade (const Atividade* atividade){return atividade->capacidade;}
 int getQtdInscritos(const Atividade* atividade){return atividade->qtdInscritos;}
 int getQtdEspera(const Atividade* atividade){return atividade->qtdEspera;}
+Lista* getLista(const Atividade* atividade){return atividade->listaInscritos;}
+Fila* getFila(const Atividade* atividade){return atividade->filaEspera;}
 
 // DESTRUIR
 int liberarAtividade (Atividade* atividade){
