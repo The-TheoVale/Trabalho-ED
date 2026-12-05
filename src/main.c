@@ -36,7 +36,7 @@ int main(){
 
             raiz = inserir(raiz, a, c, titulo);
             if (raiz == NULL){
-                printf("ERRO DESCONHECIDO EM FUNCAO CRIAR\n");
+                continue;
             } else {
                 if(registrarEvento(historico, "CADASTRO", a, 0)) printf("OK CRIAR %d\n", a);
             }
@@ -57,7 +57,7 @@ int main(){
             }
             Atividade* atividadeAlvo = getAtividade(noAlvo);
             if (atividadeAlvo == NULL){
-                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                printf("ERRO ATIVIDADE INEXISTENTE\n");
                 continue;
             }
             if (buscarNaAtividade(atividadeAlvo, m) != NULL){
@@ -67,7 +67,7 @@ int main(){
             
             int result = inscrever(atividadeAlvo, m, nome, &status);
             if (!result){
-                printf("ERRO DESCONHECIDO NA INSCRICAO\n");
+                continue;
             } else if (status == 0){
                 if(registrarEvento(historico, "INSCRICAO", a, m)) printf ("OK INSCRITO %d %d\n", a, m);
             } else if (status == 1){
@@ -92,7 +92,7 @@ int main(){
             }
             Atividade* atividadeAlvo = getAtividade(noAlvo);
             if (atividadeAlvo == NULL){
-                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                printf("ERRO ATIVIDADE INEXISTENTE\n");
                 continue;
             }
             int result = cancelarInscricao(atividadeAlvo, m, &promovido);
@@ -123,7 +123,7 @@ int main(){
             }
             Atividade* atividadeAlvo = getAtividade(noAlvo);
             if (atividadeAlvo == NULL){
-                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                printf("ERRO ATIVIDADE INEXISTENTE\n");
                 continue;
             }
 
@@ -141,7 +141,7 @@ int main(){
         else if (strcmp(cmd, "BUSCAR") == 0)
         {
             int a;
-            if (sscanf(linha, "%*s %d", &a) != 1)
+            if (sscanf(linha, "%*s %d", &a) != 1 || a <= 0)
             {
                 printf("ERRO PARAMETROS\n");
                 continue;
@@ -153,7 +153,7 @@ int main(){
             }
             Atividade* atividadeAlvo = getAtividade(noAlvo);
             if (atividadeAlvo == NULL){
-                printf("ERRO ATIVIDADE INEXISTENTE (NÓ EXISTE)\n");
+                printf("ERRO ATIVIDADE INEXISTENTE\n");
                 continue;
             }
             printf("ATIVIDADE %d %s %d %d %d\n", getCodigo(atividadeAlvo), getTitulo(atividadeAlvo), getCapacidade(atividadeAlvo), getQtdInscritos(atividadeAlvo), getQtdEspera(atividadeAlvo));
@@ -162,7 +162,7 @@ int main(){
         else if (strcmp(cmd, "INSCRITOS") == 0)
         {
             int a;
-            if (sscanf(linha, "%*s %d", &a) != 1)
+            if (sscanf(linha, "%*s %d", &a) != 1 || a <= 0)
             {
                 printf("ERRO PARAMETROS\n");
                 continue;
@@ -186,7 +186,7 @@ int main(){
         else if (strcmp(cmd, "ESPERA") == 0)
         {
             int a;
-            if (sscanf(linha, "%*s %d", &a) != 1)
+            if (sscanf(linha, "%*s %d", &a) != 1 || a <= 0)
             {
                 printf("ERRO PARAMETROS\n");
                 continue;
@@ -222,11 +222,6 @@ int main(){
         else if (strcmp(cmd, "RELATORIO") == 0){
             printf("RELATORIO %d\n", contarNos(raiz));
             resumoEmOrdem(raiz);
-        }
-
-        else if (strcmp(cmd, "FIM") == 0){
-            printf("FIM\n");
-            break;
         }
         else {
             printf("ERRO PARAMETROS\n");

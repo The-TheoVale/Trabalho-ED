@@ -60,6 +60,7 @@ int removerNaLista(Lista* l, int matricula){
     }
     if (l->inicio == alvo){
         l->inicio = getProx(alvo);
+        if (l->fim == alvo) l->fim = NULL;
         free(alvo);
         return 1;
     }

@@ -73,7 +73,6 @@ NoArvore* inserir (NoArvore* raiz, int codigo, int capacidade, char* titulo){
 
 NoArvore* buscar (NoArvore* raiz, int alvo){
     if (raiz == NULL){
-        /*TODO: ERRO PADRONIZADO: ATIVIDADE_INEXISTENTE*/
         return NULL;
     }
     else if (alvo == getCodigo(raiz->atividade)){

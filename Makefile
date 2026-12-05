@@ -1,6 +1,6 @@
 CC      = gcc
 CFLAGS = -Wall -Wextra -g -MMD -MP -Iinclude
-TARGET  = programa
+TARGET  = bin/eventos
 
 SRCS = $(wildcard src/*.c)
 OBJS = $(SRCS:.c=.o)

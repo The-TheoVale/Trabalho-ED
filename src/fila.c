@@ -81,6 +81,7 @@ int removerNoMeioDaFila(Fila* f, int matricula){
     }
     if (f->inicio == alvo){
         f->inicio = getProx(alvo);
+        if (f->fim == alvo) f->fim = NULL;
         free(alvo);
         return 1;
     }
