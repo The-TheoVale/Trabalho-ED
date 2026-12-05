@@ -7,10 +7,10 @@ NoArvore* criarNoArvore (int codigo, int capacidade, char* titulo);
 NoArvore* inserir (NoArvore* raiz, int codigo, int capacidade, char* titulo);
 NoArvore* buscar(NoArvore* raiz, int alvo);
 
-int contarNos(NoArvore* raiz);
-void emOrdem (NoArvore* raiz);
-
-int altura (NoArvore* n);
+int contarNos(const NoArvore* raiz);
+void emOrdem (const NoArvore* raiz);
+void resumoEmOrdem (const NoArvore* raiz);
+int altura (const NoArvore* n);
 int maior(int a, int b);
 
 int fatorBalanceamento(NoArvore* n);

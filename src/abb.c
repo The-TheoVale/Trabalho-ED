@@ -91,13 +91,13 @@ NoArvore* buscar (NoArvore* raiz, int alvo){
 
 // MÉTODOS ÚTEOS
 
-int contarNos (NoArvore* raiz){
+int contarNos (const NoArvore* raiz){
     if (raiz == NULL) {return 0;}
 
     return 1 + contarNos(raiz->esq) + contarNos(raiz->dir);
 }
 
-void emOrdem (NoArvore* raiz){
+void emOrdem (const NoArvore* raiz){
     if (raiz != NULL){
         emOrdem(raiz->esq);
         printf("ATIVIDADE %d %s %d %d %d\n", getCodigo(raiz->atividade), getTitulo(raiz->atividade), getCapacidade(raiz->atividade), getQtdInscritos(raiz->atividade), getQtdEspera(raiz->atividade));
@@ -105,9 +105,17 @@ void emOrdem (NoArvore* raiz){
     }
 }
 
+
+void resumoEmOrdem (const NoArvore* raiz){
+    if (raiz != NULL){
+        emOrdem(raiz->esq);
+        printf("RESUMO %d %d %d %d\n", getCodigo(raiz->atividade), getCapacidade(raiz->atividade), getQtdInscritos(raiz->atividade), getQtdEspera(raiz->atividade));
+        emOrdem(raiz->dir);
+    }
+}
     
 
-int altura (NoArvore* n){
+int altura (const NoArvore* n){
     if (n == NULL) return -1;
     return n->altura;
 }

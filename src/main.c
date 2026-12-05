@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "abb.h"
+#include "historico.h"
 
 
 
@@ -10,6 +11,7 @@ int main(){
     char linha[100];
     char cmd[10];
     NoArvore* raiz = NULL;
+    Historico* historico = criarHistorico();
     
    while (fgets(linha, sizeof linha, stdin) != NULL){
         if (sscanf(linha, "%9s", cmd) != 1) continue;
@@ -37,6 +39,7 @@ int main(){
                 printf("ERRO DESCONHECIDO EM FUNCAO CRIAR\n");
             } else {
                 printf("OK CRIAR %d\n", a);
+                registrarEvento(historico, "CADASTRO", a, 0);
             }
         }
 
@@ -68,8 +71,10 @@ int main(){
                 printf("ERRO DESCONHECIDO NA INSCRICAO\n");
             } else if (status == 0){
                 printf ("OK INSCRITO %d %d\n", a, m);
+                registrarEvento(historico, "INSCRICAO", a, m);
             } else if (status == 1){
                 printf ("OK ESPERA %d %d %d\n", a, m, result);
+                registrarEvento(historico, "ENTRADA_ESPERA", a, m);
             }
         }
 
@@ -98,11 +103,14 @@ int main(){
                 printf("ERRO ALUNO_NAO_ENCONTRADO\n");
             } else if (result == 1){
                 printf("OK CANCELADO_INSCRITO %d %d\n", a, m);
+                registrarEvento(historico, "CANCEL_INSCRICAO", a, m);
                 if (promovido != -1){
                     printf("PROMOVIDO %d %d\n", a, promovido);
+                    registrarEvento(historico, "PROMOCAO", a, m);
                 }
             } else {
                 printf ("OK CANCELADO_ESPERA %d %d\n", a, m);
+                registrarEvento(historico, "CANCEL_ESPERA", a, m);
             }
         }
 
@@ -128,9 +136,12 @@ int main(){
             if (aumentarCapacidade(atividadeAlvo, d)){
                 int k = promocoesDisponiveis(atividadeAlvo);
                 printf("OK AUMENTAR %d %d %d\n", a, getCapacidade(atividadeAlvo), k);
+                registrarEvento(historico, "AUMENTAR", a, 0);
 
                 for (int i = 0; i < k; i++){
-                    printf("PROMOVIDO %d %d\n", a, promover(atividadeAlvo));
+                    int matriculaPromovido = promover(atividadeAlvo);
+                    printf("PROMOVIDO %d %d\n", a, matriculaPromovido);
+                    registrarEvento(historico, "PROMOCAO", a, matriculaPromovido);
                 }
             }
         }
@@ -212,10 +223,28 @@ int main(){
         else if (strcmp(cmd, "ARVORE") == 0){
             printf("ARVORE %d %d\n", contarNos(raiz), altura(raiz));
         }
+
+        else if (strcmp(cmd, "HISTORICO") == 0){
+            imprimirHistorico(historico);
+        }
+        else if (strcmp(cmd, "RELATORIO") == 0){
+            printf("RELATORIO %d\n", contarNos(raiz));
+            resumoEmOrdem(raiz);
+        }
+
+        else if (strcmp(cmd, "FIM") == 0){
+            printf("FIM\n");
+            break;
+        }
+        else {
+            printf("ERRO PARAMETROS\n");
+            continue;
+        }
         
    }
 
    
 
    liberarArvore(raiz);
+   destruirHistorico(historico);
 }
