@@ -108,9 +108,9 @@ void emOrdem (const NoArvore* raiz){
 
 void resumoEmOrdem (const NoArvore* raiz){
     if (raiz != NULL){
-        emOrdem(raiz->esq);
+        resumoEmOrdem(raiz->esq);
         printf("RESUMO %d %d %d %d\n", getCodigo(raiz->atividade), getCapacidade(raiz->atividade), getQtdInscritos(raiz->atividade), getQtdEspera(raiz->atividade));
-        emOrdem(raiz->dir);
+        resumoEmOrdem(raiz->dir);
     }
 }
     

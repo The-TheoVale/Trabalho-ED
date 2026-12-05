@@ -25,7 +25,7 @@ int main(){
         {
             int a, c;
             char titulo[100];
-            if (sscanf(linha, "%*s %d %d %99s", &a, &c, titulo) != 3) {
+            if (sscanf(linha, "%*s %d %d %99s", &a, &c, titulo) != 3 || a <= 0 || c <= 0) {
                 printf("ERRO PARAMETROS\n");
                 continue;
             } 
@@ -38,8 +38,7 @@ int main(){
             if (raiz == NULL){
                 printf("ERRO DESCONHECIDO EM FUNCAO CRIAR\n");
             } else {
-                printf("OK CRIAR %d\n", a);
-                registrarEvento(historico, "CADASTRO", a, 0);
+                if(registrarEvento(historico, "CADASTRO", a, 0)) printf("OK CRIAR %d\n", a);
             }
         }
 
@@ -47,7 +46,7 @@ int main(){
         {
             int a, m, status;
             char nome[100];
-            if (sscanf(linha, "%*s %d %d %99s", &a, &m, nome) != 3){
+            if (sscanf(linha, "%*s %d %d %99s", &a, &m, nome) != 3 || m <= 0){
                 printf("ERRO PARAMETROS\n");
                 continue;
             }
@@ -70,11 +69,9 @@ int main(){
             if (!result){
                 printf("ERRO DESCONHECIDO NA INSCRICAO\n");
             } else if (status == 0){
-                printf ("OK INSCRITO %d %d\n", a, m);
-                registrarEvento(historico, "INSCRICAO", a, m);
+                if(registrarEvento(historico, "INSCRICAO", a, m)) printf ("OK INSCRITO %d %d\n", a, m);
             } else if (status == 1){
-                printf ("OK ESPERA %d %d %d\n", a, m, result);
-                registrarEvento(historico, "ENTRADA_ESPERA", a, m);
+                if (registrarEvento(historico, "ENTRADA_ESPERA", a, m)) printf ("OK ESPERA %d %d %d\n", a, m, result);
             }
         }
 
@@ -102,22 +99,19 @@ int main(){
             if (result == 0){
                 printf("ERRO ALUNO_NAO_ENCONTRADO\n");
             } else if (result == 1){
-                printf("OK CANCELADO_INSCRITO %d %d\n", a, m);
-                registrarEvento(historico, "CANCEL_INSCRICAO", a, m);
+                if(registrarEvento(historico, "CANCEL_INSCRICAO", a, m)) printf("OK CANCELADO_INSCRITO %d %d\n", a, m);
                 if (promovido != -1){
-                    printf("PROMOVIDO %d %d\n", a, promovido);
-                    registrarEvento(historico, "PROMOCAO", a, m);
+                    if(registrarEvento(historico, "PROMOCAO", a, promovido)) printf("PROMOVIDO %d %d\n", a, promovido);
                 }
             } else {
-                printf ("OK CANCELADO_ESPERA %d %d\n", a, m);
-                registrarEvento(historico, "CANCEL_ESPERA", a, m);
+                if (registrarEvento(historico, "CANCEL_ESPERA", a, m)) printf ("OK CANCELADO_ESPERA %d %d\n", a, m);
             }
         }
 
         else if (strcmp(cmd, "AUMENTAR") == 0)
         {
             int a, d;
-            if (sscanf(linha, "%*s %d %d", &a, &d) != 2)
+            if (sscanf(linha, "%*s %d %d", &a, &d) != 2 || d <= 0)
             {
                 printf("ERRO PARAMETROS\n");
                 continue;
@@ -135,13 +129,11 @@ int main(){
 
             if (aumentarCapacidade(atividadeAlvo, d)){
                 int k = promocoesDisponiveis(atividadeAlvo);
-                printf("OK AUMENTAR %d %d %d\n", a, getCapacidade(atividadeAlvo), k);
-                registrarEvento(historico, "AUMENTAR", a, 0);
+                if(registrarEvento(historico, "AUMENTO_CAPACIDADE", a, 0)) printf("OK AUMENTAR %d %d %d\n", a, getCapacidade(atividadeAlvo), k);
 
                 for (int i = 0; i < k; i++){
                     int matriculaPromovido = promover(atividadeAlvo);
-                    printf("PROMOVIDO %d %d\n", a, matriculaPromovido);
-                    registrarEvento(historico, "PROMOCAO", a, matriculaPromovido);
+                    if (registrarEvento(historico, "PROMOCAO", a, matriculaPromovido)) printf("PROMOVIDO %d %d\n", a, matriculaPromovido);
                 }
             }
         }
