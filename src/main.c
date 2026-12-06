@@ -46,7 +46,7 @@ int main(){
         {
             int a, m, status;
             char nome[100];
-            if (sscanf(linha, "%*s %d %d %99s", &a, &m, nome) != 3 || m <= 0){
+            if (sscanf(linha, "%*s %d %d %99s", &a, &m, nome) != 3 || a<=0 || m <= 0){
                 printf("ERRO PARAMETROS\n");
                 continue;
             }
@@ -80,7 +80,7 @@ int main(){
             int a, m;
             int promovido = -1;
 
-            if (sscanf(linha, "%*s %d %d", &a, &m) != 2)
+            if (sscanf(linha, "%*s %d %d", &a, &m) != 2 || a <= 0 || m <= 0)
             {
                 printf("ERRO PARAMETROS\n");
                 continue;
@@ -111,7 +111,7 @@ int main(){
         else if (strcmp(cmd, "AUMENTAR") == 0)
         {
             int a, d;
-            if (sscanf(linha, "%*s %d %d", &a, &d) != 2 || d <= 0)
+            if (sscanf(linha, "%*s %d %d", &a, &d) != 2 || d <= 0 || a<=0)
             {
                 printf("ERRO PARAMETROS\n");
                 continue;
